@@ -80,7 +80,7 @@ Nếu PostgreSQL của bạn dùng username/password khác với mặc định, 
 #### 2.2. Cấu hình Database
 Mở file `src/main/resources/application.properties` và kiểm tra cấu hình:
 
-<!-- spring.datasource.url=jdbc:postgresql://localhost:5432/aims_db
+spring.datasource.url=jdbc:postgresql://localhost:5432/aims_db
 spring.datasource.username=postgres
 spring.datasource.password=your_password_here
 
@@ -90,7 +90,7 @@ spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
 
 Server Configuration
-server.port=8080 -->
+server.port=8080
 
 **Thay đổi cần thiết:**
 - `spring.datasource.username`: Thay bằng username PostgreSQL của bạn
@@ -98,13 +98,13 @@ server.port=8080 -->
 
 #### 2.3. Chạy Backend Server
 **Trên Windows:**
-<!-- mvn spring-boot:run -->
+mvn spring-boot:run
 
 #### 2.4. Kiểm Tra Backend Đã Chạy
 Sau khi khởi động thành công, bạn sẽ thấy log:
-<!-- Started AimsApplication in X.XXX seconds
+Started AimsApplication in X.XXX seconds
  Seeding completed! Added 17 media items
- Users seeded: admin (ADMIN), user (CUSTOMER) -->
+ Users seeded: admin (ADMIN), user (CUSTOMER)
  
 Backend API sẽ chạy tại: [**http://localhost:8080**](http://localhost:8080)
 
@@ -117,6 +117,6 @@ Backend API sẽ chạy tại: [**http://localhost:8080**](http://localhost:8080
 #### 3.2. Di chuyển vào thư mục Frontend
 
 #### 3.3. Cài đặt Dependencies
-<!-- npm install -->
+npm install
 #### 3.4. Chạy Development Server
-<!-- npm run dev -->
+npm run dev

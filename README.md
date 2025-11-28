@@ -1,8 +1,8 @@
-# 🛒 AIMS - Academic Integrated Media Store
+# 🛒 AIMS - An Internet Media Store
 
 ## 📌 Tổng Quan Dự Án
 
-AIMS (Academic Integrated Media Store) là một hệ thống thương mại điện tử (E-commerce) được phát triển cho môn học **Nhập Môn Công Nghệ Phần Mềm (ITSS)**. Dự án cung cấp nền tảng mua bán trực tuyến các sản phẩm media (Sách, CD, DVD) với đầy đủ chức năng từ quản lý giỏ hàng, đặt hàng, đến quản trị sản phẩm cho Admin.
+AIMS (An Internet Media Store) là một hệ thống thương mại điện tử (E-commerce) được phát triển cho môn học **Thiết kế và Xây dựng Phần Mềm**. Dự án cung cấp nền tảng mua bán trực tuyến các sản phẩm media (Sách, CD, DVD) với đầy đủ chức năng từ quản lý giỏ hàng, đặt hàng, đến quản trị sản phẩm cho Admin.
 
 ### 🚀 Công Nghệ Sử Dụng
 

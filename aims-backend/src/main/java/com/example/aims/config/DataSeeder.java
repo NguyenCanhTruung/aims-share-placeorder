@@ -154,7 +154,7 @@ public class DataSeeder implements CommandLineRunner {
         cd2.setPrice(220000.0);
         cd2.setQuantity(25);
         cd2.setWeight(0.1);
-        cd2.setImageUrl("https://upload.wikimedia.org/wikipedia/commons/9/92/ACDC_Back_in_Black.JPG");
+        cd2.setImageUrl("https://upload.wikimedia.org/wikipedia/commons/9/92/ACDC_Back_in_Black.png");
         cd2.setArtist("AC/DC");
         cd2.setRecordLabel("Atlantic Records");
         cd2.setMusicType("Rock");

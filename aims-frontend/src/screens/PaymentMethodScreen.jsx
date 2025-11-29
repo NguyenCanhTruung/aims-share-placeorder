@@ -51,23 +51,23 @@ function PaymentMethodScreen() {
             </svg>
           </div>
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            Order Created Successfully!
+            Đơn hàng đã được tạo thành công!
           </h1>
           <p className="text-gray-600">
-            Your order has been placed. Please select a payment method to complete the purchase.
+            Đơn hàng của bạn đã được đặt. Vui lòng chọn phương thức thanh toán để hoàn tất giao dịch mua.
           </p>
         </div>
 
         {/* Order Summary Card */}
         <div className="bg-white rounded-lg shadow-md p-6 mb-8">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Order Summary</h2>
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">Tóm tắt đơn hàng</h2>
           <div className="space-y-3">
             <div className="flex justify-between items-center pb-3 border-b">
               <span className="text-gray-600">Order ID:</span>
               <span className="text-lg font-bold text-blue-600">#{orderInfo.orderId}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-gray-600">Total Amount:</span>
+              <span className="text-gray-600">Tổng số tiền:</span>
               <span className="text-2xl font-bold text-gray-900">
                 {orderInfo.totalAmount.toLocaleString('vi-VN')} ₫
               </span>

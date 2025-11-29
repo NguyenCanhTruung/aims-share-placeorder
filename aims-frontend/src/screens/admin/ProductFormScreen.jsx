@@ -267,7 +267,7 @@ function ProductFormScreen() {
           {/* Product Type Selection (disabled in edit mode) */}
           <div className="mb-6">
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Product Type *
+              Loại sản phẩm *
             </label>
             <select
               name="type"
@@ -284,7 +284,7 @@ function ProductFormScreen() {
               <option value="DVD">DVD</option>
             </select>
             {isEditMode && (
-              <p className="mt-1 text-xs text-gray-500">Product type cannot be changed</p>
+              <p className="mt-1 text-xs text-gray-500">Không thể thay đổi loại sản phẩm</p>
             )}
           </div>
 
@@ -293,7 +293,7 @@ function ProductFormScreen() {
             {/* Title */}
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Title *
+                Tiêu đề *
               </label>
               <input
                 type="text"
@@ -309,7 +309,7 @@ function ProductFormScreen() {
             {/* Category */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Category *
+                Thể loại *
               </label>
               <input
                 type="text"
@@ -325,7 +325,7 @@ function ProductFormScreen() {
             {/* Price */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Price (VND) *
+                Giá (VND) *
               </label>
               <input
                 type="number"
@@ -343,7 +343,7 @@ function ProductFormScreen() {
             {/* Quantity */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Stock Quantity *
+                Số lượng trong kho *
               </label>
               <input
                 type="number"
@@ -360,7 +360,7 @@ function ProductFormScreen() {
             {/* Weight */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Weight (kg) *
+                Khối lượng (kg) *
               </label>
               <input
                 type="number"
@@ -378,7 +378,7 @@ function ProductFormScreen() {
             {/* Image URL */}
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Image URL
+                URL Ảnh
               </label>
               <input
                 type="url"
@@ -396,8 +396,8 @@ function ProductFormScreen() {
 
           {/* Type-Specific Fields */}
           <h3 className="text-lg font-semibold text-gray-900 mb-4">
-            {formData.type === 'BOOK' ? 'Book Details' : 
-             formData.type === 'CD' ? 'CD Details' : 'DVD Details'}
+            {formData.type === 'BOOK' ? 'Chi tiết Book' : 
+             formData.type === 'CD' ? 'Chi tiết CD' : 'Chi tiết DVD'}
           </h3>
 
           {/* BOOK FIELDS */}
@@ -405,7 +405,7 @@ function ProductFormScreen() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Author *
+                  Tác giả *
                 </label>
                 <input
                   type="text"
@@ -420,7 +420,7 @@ function ProductFormScreen() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Publisher
+                  Nhà xuất bản
                 </label>
                 <input
                   type="text"
@@ -434,7 +434,7 @@ function ProductFormScreen() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Number of Pages
+                  Số lượng trang
                 </label>
                 <input
                   type="number"
@@ -449,7 +449,7 @@ function ProductFormScreen() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Language
+                  Ngôn ngữ
                 </label>
                 <input
                   type="text"
@@ -468,7 +468,7 @@ function ProductFormScreen() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Artist *
+                  Nghệ sĩ *
                 </label>
                 <input
                   type="text"
@@ -483,7 +483,7 @@ function ProductFormScreen() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Record Label
+                    Hãng thu âm
                 </label>
                 <input
                   type="text"
@@ -497,7 +497,7 @@ function ProductFormScreen() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Music Type / Genre
+                  Loại nhạc / Thể loại
                 </label>
                 <input
                   type="text"
@@ -516,7 +516,7 @@ function ProductFormScreen() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Director *
+                  Đạo diễn *
                 </label>
                 <input
                   type="text"
@@ -531,7 +531,7 @@ function ProductFormScreen() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Runtime (minutes)
+                  Thời lượng (phút)
                 </label>
                 <input
                   type="number"
@@ -571,14 +571,14 @@ function ProductFormScreen() {
                   : 'bg-blue-600 hover:bg-blue-700'
               }`}
             >
-              {loading ? 'Saving...' : isEditMode ? 'Update Product' : 'Create Product'}
+              {loading ? 'Đang lưu...' : isEditMode ? 'Cập nhật sản phẩm' : 'Thêm sản phẩm'}
             </button>
             <button
               type="button"
               onClick={handleCancel}
               className="flex-1 py-3 px-6 rounded-md font-semibold text-gray-700 bg-white border-2 border-gray-300 hover:bg-gray-50 transition"
             >
-              Cancel
+              Đóng
             </button>
           </div>
         </form>

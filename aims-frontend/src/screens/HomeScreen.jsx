@@ -72,7 +72,7 @@ function HomeScreen() {
       <div className="bg-white shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-6">
           <h1 className="text-3xl font-bold text-gray-900 text-center mb-6">
-            AIMS Media Store
+            An Internet Media Store
           </h1>
 
           {/* Search Bar */}
@@ -82,14 +82,14 @@ function HomeScreen() {
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search products by title..."
+                placeholder="Tìm kiếm sản phẩm theo tên..."
                 className="flex-1 border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
               <button
                 type="submit"
                 className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition font-medium"
               >
-                Search
+                Tìm
               </button>
             </div>
           </form>
@@ -128,9 +128,9 @@ function HomeScreen() {
                 d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            <h3 className="mt-2 text-sm font-medium text-gray-900">No products found</h3>
+            <h3 className="mt-2 text-sm font-medium text-gray-900">Không tìm thấy sản phẩm</h3>
             <p className="mt-1 text-sm text-gray-500">
-              Try searching with different keywords.
+              Hãy thử tìm kiếm bằng các từ khóa khác nhau.
             </p>
           </div>
         )}
@@ -139,7 +139,7 @@ function HomeScreen() {
         {!loading && !error && products.length > 0 && (
           <>
             <div className="mb-4 text-gray-600">
-              Found <span className="font-semibold">{products.length}</span> product(s)
+              Tìm thấy <span className="font-semibold">{products.length}</span> sản phẩm
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -201,10 +201,10 @@ function HomeScreen() {
                       <span>
                         {product.quantity > 0 ? (
                           <span className="text-green-600 font-medium">
-                            In stock ({product.quantity})
+                            Trong kho ({product.quantity})
                           </span>
                         ) : (
-                          <span className="text-red-600 font-medium">Out of stock</span>
+                          <span className="text-red-600 font-medium">Hết hàng</span>
                         )}
                       </span>
                     </div>
@@ -234,7 +234,7 @@ function HomeScreen() {
                               d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
                             />
                           </svg>
-                          Add to Cart
+                          Thêm vào giỏ hàng
                         </span>
                       ) : (
                         'Out of Stock'

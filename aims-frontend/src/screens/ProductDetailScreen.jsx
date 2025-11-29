@@ -26,7 +26,7 @@ function ProductDetailScreen() {
       const data = await getMediaById(id);
       setProduct(data);
     } catch (err) {
-      setError('Failed to load product details. Please try again.');
+      setError('Không tải được thông tin chi tiết sản phẩm. Vui lòng thử lại.');
       console.error(err);
     } finally {
       setLoading(false);
@@ -44,7 +44,7 @@ function ProductDetailScreen() {
   // Handle Add to Cart - Using Context
   const handleAddToCart = () => {
     if (!product || product.quantity === 0) {
-      alert('❌ This product is out of stock');
+      alert('❌ Sản phẩm này đã hết hàng và không thể thêm vào giỏ hàng.');
       return;
     }
 
@@ -54,7 +54,7 @@ function ProductDetailScreen() {
     }
 
     // Show success message
-    alert(`✅ Added ${quantity} × "${product.title}" to cart!`);
+    alert(`✅ Đã thêm ${quantity} × "${product.title}" vào giỏ hàng!`);
 
     // Navigate to checkout
     navigate('/checkout');
@@ -127,7 +127,7 @@ function ProductDetailScreen() {
                 d="M10 19l-7-7m0 0l7-7m-7 7h18"
               />
             </svg>
-            Back to Products
+            Trở về trang chủ
           </button>
         </div>
 
@@ -170,10 +170,10 @@ function ProductDetailScreen() {
               <div className="space-y-3 mb-6">
                 {/* Stock Status */}
                 <div className="flex items-center">
-                  <span className="text-gray-600 font-medium w-32">Availability:</span>
+                  <span className="text-gray-600 font-medium w-32">Khả dụng:</span>
                   <span className={`font-semibold ${product.quantity > 0 ? 'text-green-600' : 'text-red-600'}`}>
                     {product.quantity > 0 ? (
-                      <>In Stock ({product.quantity} available)</>
+                      <>Trong kho ({product.quantity} sản phẩm)</>
                     ) : (
                       'Out of Stock'
                     )}
@@ -183,7 +183,7 @@ function ProductDetailScreen() {
                 {/* Weight */}
                 {product.weight && (
                   <div className="flex items-center">
-                    <span className="text-gray-600 font-medium w-32">Weight:</span>
+                    <span className="text-gray-600 font-medium w-32">Khối lượng:</span>
                     <span className="text-gray-900">{product.weight} kg</span>
                   </div>
                 )}
@@ -191,25 +191,25 @@ function ProductDetailScreen() {
                 {/* Book-specific fields */}
                 {product.author && (
                   <div className="flex items-center">
-                    <span className="text-gray-600 font-medium w-32">Author:</span>
+                    <span className="text-gray-600 font-medium w-32">Tác giả:</span>
                     <span className="text-gray-900">{product.author}</span>
                   </div>
                 )}
                 {product.publisher && (
                   <div className="flex items-center">
-                    <span className="text-gray-600 font-medium w-32">Publisher:</span>
+                    <span className="text-gray-600 font-medium w-32">Nhà xuất bản:</span>
                     <span className="text-gray-900">{product.publisher}</span>
                   </div>
                 )}
                 {product.numOfPages && (
                   <div className="flex items-center">
-                    <span className="text-gray-600 font-medium w-32">Pages:</span>
+                    <span className="text-gray-600 font-medium w-32">Số trang:</span>
                     <span className="text-gray-900">{product.numOfPages}</span>
                   </div>
                 )}
                 {product.language && (
                   <div className="flex items-center">
-                    <span className="text-gray-600 font-medium w-32">Language:</span>
+                    <span className="text-gray-600 font-medium w-32">Ngôn ngữ:</span>
                     <span className="text-gray-900">{product.language}</span>
                   </div>
                 )}
@@ -217,19 +217,19 @@ function ProductDetailScreen() {
                 {/* CD-specific fields */}
                 {product.artist && (
                   <div className="flex items-center">
-                    <span className="text-gray-600 font-medium w-32">Artist:</span>
+                    <span className="text-gray-600 font-medium w-32">Nghệ sĩ:</span>
                     <span className="text-gray-900">{product.artist}</span>
                   </div>
                 )}
                 {product.recordLabel && (
                   <div className="flex items-center">
-                    <span className="text-gray-600 font-medium w-32">Record Label:</span>
+                    <span className="text-gray-600 font-medium w-32">Hãng thu âm:</span>
                     <span className="text-gray-900">{product.recordLabel}</span>
                   </div>
                 )}
                 {product.musicType && (
                   <div className="flex items-center">
-                    <span className="text-gray-600 font-medium w-32">Genre:</span>
+                    <span className="text-gray-600 font-medium w-32">Thể loại:</span>
                     <span className="text-gray-900">{product.musicType}</span>
                   </div>
                 )}
@@ -237,14 +237,14 @@ function ProductDetailScreen() {
                 {/* DVD-specific fields */}
                 {product.director && (
                   <div className="flex items-center">
-                    <span className="text-gray-600 font-medium w-32">Director:</span>
+                    <span className="text-gray-600 font-medium w-32">Đạo diễn:</span>
                     <span className="text-gray-900">{product.director}</span>
                   </div>
                 )}
                 {product.runtime && (
                   <div className="flex items-center">
-                    <span className="text-gray-600 font-medium w-32">Runtime:</span>
-                    <span className="text-gray-900">{product.runtime} minutes</span>
+                    <span className="text-gray-600 font-medium w-32">Thời lượng:</span>
+                    <span className="text-gray-900">{product.runtime} phút</span>
                   </div>
                 )}
                 {product.studio && (
@@ -258,7 +258,7 @@ function ProductDetailScreen() {
               {/* Quantity Selector */}
               {product.quantity > 0 && (
                 <div className="mb-6">
-                  <label className="block text-gray-700 font-medium mb-2">Quantity:</label>
+                  <label className="block text-gray-700 font-medium mb-2">Số lượng:</label>
                   <div className="flex items-center space-x-4">
                     <button
                       onClick={() => handleQuantityChange(-1)}
@@ -305,23 +305,23 @@ function ProductDetailScreen() {
                       d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
                     />
                   </svg>
-                  {product.quantity > 0 ? 'Add to Cart' : 'Out of Stock'}
+                  {product.quantity > 0 ? 'Thêm vào giỏ hàng' : 'Hết hàng'}
                 </button>
                 <button
                   onClick={() => navigate('/')}
                   className="flex-1 py-3 px-6 rounded-md font-semibold text-blue-600 bg-white border-2 border-blue-600 hover:bg-blue-50 transition"
                 >
-                  Back to Home
+                  Trở về trang chủ
                 </button>
               </div>
 
               {/* Additional Info */}
               <div className="mt-8 p-4 bg-gray-50 rounded-md">
-                <h3 className="font-semibold text-gray-900 mb-2">Shipping Information</h3>
+                <h3 className="font-semibold text-gray-900 mb-2">Thông tin vận chuyển</h3>
                 <p className="text-sm text-gray-600">
-                  • Free shipping for orders over 100,000 VND<br />
-                  • Delivery within 3-5 business days<br />
-                  • Cash on delivery available
+                  • Miễn phí vận chuyển cho đơn hàng trên 100.000 VND<br />
+                  • Giao hàng trong vòng 3-5 ngày<br />
+                  • Chính sách đổi trả trong vòng 7 ngày kể từ ngày nhận hàng
                 </p>
               </div>
             </div>

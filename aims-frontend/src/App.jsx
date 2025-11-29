@@ -59,7 +59,7 @@ function NavBar() {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link to="/" className="text-xl font-bold text-blue-600">
-              AIMS System
+              AIMS
             </Link>
           </div>
           <div className="flex space-x-8">
@@ -71,7 +71,7 @@ function NavBar() {
                   : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
               }`}
             >
-              Home
+              Trang chủ
             </Link>
             <Link
               to="/cart"
@@ -94,7 +94,7 @@ function NavBar() {
                   d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
                 />
               </svg>
-              Cart
+              Giỏ hàng
               {totalItems > 0 && (
                 <span className="ml-1 bg-blue-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
                   {totalItems}
@@ -118,7 +118,7 @@ function NavBar() {
                   d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
                 />
               </svg>
-              Login
+              Đăng nhập
             </Link>
           </div>
         </div>

@@ -129,32 +129,32 @@ function PlaceOrderScreen() {
     const { name, email, phone, address, province } = formData;
 
     if (!name.trim()) {
-      alert('❌ Please enter your full name');
+      alert('❌ Vui lòng nhập tên đầy đủ của bạn');
       return false;
     }
 
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      alert('❌ Please enter a valid email address');
+      alert('❌ Vui lòng nhập địa chỉ email hợp lệ');
       return false;
     }
 
     if (!phone.trim() || !/^\d{10,11}$/.test(phone)) {
-      alert('❌ Please enter a valid phone number (10-11 digits)');
+      alert('❌ Vui lòng nhập số điện thoại hợp lệ (10-11 chữ số)');
       return false;
     }
 
     if (!address.trim()) {
-      alert('❌ Please enter your delivery address');
+      alert('❌ Vui lòng nhập địa chỉ giao hàng của bạn');
       return false;
     }
 
     if (!province) {
-      alert('❌ Please select a province');
+      alert('❌ Vui lòng chọn một tỉnh/thành phố');
       return false;
     }
 
     if (cartItems.length === 0) {
-      alert('❌ Your cart is empty');
+      alert('❌ Giỏ hàng của bạn đang trống');
       return false;
     }
 
@@ -205,7 +205,7 @@ function PlaceOrderScreen() {
       });
 
     } catch (error) {
-      alert(`❌ Order Failed!\n\n${error.message}`);
+      alert(`❌ Đặt hàng thất bại!\n\n${error.message}`);
     } finally {
       setLoading(false);
     }
@@ -229,13 +229,13 @@ function PlaceOrderScreen() {
               d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
             />
           </svg>
-          <h2 className="mt-4 text-2xl font-bold text-gray-900">Your cart is empty</h2>
-          <p className="mt-2 text-gray-600">Add some products to get started!</p>
+          <h2 className="mt-4 text-2xl font-bold text-gray-900">Giỏ hàng của bạn đang trống</h2>
+          <p className="mt-2 text-gray-600">Thêm một số sản phẩm để bắt đầu!</p>
           <button
             onClick={() => navigate('/')}
             className="mt-6 bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition"
           >
-            Browse Products
+            Tìm kiếm sản phẩm
           </button>
         </div>
       </div>
@@ -249,7 +249,7 @@ function PlaceOrderScreen() {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">Checkout</h1>
           <p className="mt-2 text-sm text-gray-600">
-            Complete your order by providing delivery information
+            Hoàn tất đơn hàng của bạn bằng cách cung cấp thông tin giao hàng
           </p>
         </div>
 
@@ -260,14 +260,14 @@ function PlaceOrderScreen() {
             <div className="md:col-span-2">
               <div className="bg-white rounded-lg shadow-md p-6">
                 <h2 className="text-xl font-semibold text-gray-900 mb-6">
-                  Shipping Information
+                  Thông tin vận chuyển
                 </h2>
 
                 <div className="space-y-4">
                   {/* Full Name */}
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-                      Full Name *
+                      Họ và Tên *
                     </label>
                     <input
                       type="text"
@@ -284,7 +284,7 @@ function PlaceOrderScreen() {
                   {/* Email */}
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                      Email Address *
+                      Email *
                     </label>
                     <input
                       type="email"
@@ -301,7 +301,7 @@ function PlaceOrderScreen() {
                   {/* Phone */}
                   <div>
                     <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
-                      Phone Number *
+                      Số điện thoại *
                     </label>
                     <input
                       type="tel"
@@ -320,7 +320,7 @@ function PlaceOrderScreen() {
                   {/* Province */}
                   <div>
                     <label htmlFor="province" className="block text-sm font-medium text-gray-700 mb-1">
-                      Province/City *
+                      Tỉnh/Thành phố *
                     </label>
                     <select
                       id="province"
@@ -342,14 +342,14 @@ function PlaceOrderScreen() {
                   {/* Address */}
                   <div>
                     <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-1">
-                      Delivery Address *
+                      Địa chỉ giao hàng *
                     </label>
                     <textarea
                       id="address"
                       name="address"
                       value={formData.address}
                       onChange={handleInputChange}
-                      placeholder="123 Nguyen Trai Street, Thanh Xuan District"
+                      placeholder="Ngõ 322 Lê Trọng Tấn, Phương Liệt, Hà Nội"
                       rows="3"
                       className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition resize-none"
                       required
@@ -359,14 +359,14 @@ function PlaceOrderScreen() {
                   {/* Delivery Instructions */}
                   <div>
                     <label htmlFor="instruction" className="block text-sm font-medium text-gray-700 mb-1">
-                      Delivery Instructions (Optional)
+                      Hướng dẫn giao hàng (Không bắt buộc)
                     </label>
                     <textarea
                       id="instruction"
                       name="instruction"
                       value={formData.instruction}
                       onChange={handleInputChange}
-                      placeholder="Please call before delivery, leave at door, etc."
+                      placeholder="Vui lòng gọi điện trước khi giao hàng, để ở cửa, v.v."
                       rows="2"
                       className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition resize-none"
                     />
@@ -379,7 +379,7 @@ function PlaceOrderScreen() {
             <div className="md:col-span-1">
               <div className="bg-gray-50 rounded-lg shadow-md p-6 sticky top-4">
                 <h2 className="text-xl font-semibold text-gray-900 mb-4">
-                  Order Summary
+                  Tóm tắt đơn hàng
                 </h2>
 
                 {/* Cart Items */}
@@ -436,7 +436,7 @@ function PlaceOrderScreen() {
                           onClick={() => handleRemoveItem(item.mediaId)}
                           className="text-xs text-red-600 hover:text-red-800 mt-2"
                         >
-                          Remove
+                          Loại bỏ
                         </button>
                       </div>
                     </div>
@@ -446,11 +446,11 @@ function PlaceOrderScreen() {
                 {/* Subtotal */}
                 <div className="space-y-2 mb-6">
                   <div className="flex justify-between text-base font-medium text-gray-900">
-                    <span>Provisional Total:</span>
+                    <span>Tổng tạm thời:</span>
                     <span>{subtotal.toLocaleString('vi-VN')} ₫</span>
                   </div>
                   <p className="text-xs text-gray-500">
-                    Shipping fee and VAT will be calculated at confirmation
+                    Phí vận chuyển và VAT sẽ được tính khi xác nhận
                   </p>
                 </div>
 
@@ -473,7 +473,7 @@ function PlaceOrderScreen() {
                       Processing...
                     </span>
                   ) : (
-                    'Place Order'
+                    'Đặt hàng'
                   )}
                 </button>
 
@@ -483,7 +483,7 @@ function PlaceOrderScreen() {
                     <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0110 1.944 11.954 11.954 0 0117.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                   <p className="text-xs text-gray-600">
-                    Your personal information is secure and will only be used for order processing
+                    Thông tin cá nhân của bạn được bảo mật và chỉ được sử dụng để xử lý đơn hàng
                   </p>
                 </div>
               </div>

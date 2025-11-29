@@ -126,7 +126,7 @@ const handleAddNew = () => {
                 onClick={() => navigate('/')}
                 className="text-gray-600 hover:text-gray-900 cursor-pointer"
               >
-                Trở lại trang chủ
+                ← Trở lại trang chủ
               </button>
               <button
                 onClick={handleLogout}
@@ -301,7 +301,7 @@ const handleAddNew = () => {
             {/* Empty State */}
             {products.length === 0 && (
               <div className="text-center py-12">
-                <p className="text-gray-500">No products found</p>
+                <p className="text-gray-500">Không tìm thấy sản phẩm</p>
               </div>
             )}
           </div>
@@ -310,7 +310,7 @@ const handleAddNew = () => {
         {/* Stats Footer */}
         {!loading && !error && products.length > 0 && (
           <div className="mt-4 text-sm text-gray-600">
-            Total Products: <span className="font-semibold">{products.length}</span>
+            Tổng sản phẩm: <span className="font-semibold">{products.length}</span>
           </div>
         )}
       </div>

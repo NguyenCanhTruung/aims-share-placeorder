@@ -58,7 +58,7 @@ Trước khi bắt đầu, đảm bảo máy tính của bạn đã cài đặt 
 Đảm bảo PostgreSQL đang chạy trên máy của bạn.
 
 #### 1.2. Tạo Database
-Mở **pgAdmin** hoặc **Terminal** và chạy lệnh SQL sau:
+Mở **pgAdmin** 
 
 
 **⚠️ Lưu ý quan trọng:**

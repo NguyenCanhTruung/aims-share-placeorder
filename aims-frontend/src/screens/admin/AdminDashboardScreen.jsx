@@ -85,13 +85,13 @@ const handleAddNew = () => {
             <div className="flex items-center space-x-4">
               <button
                 onClick={() => navigate('/')}
-                className="text-gray-600 hover:text-gray-900"
+                className="text-gray-600 hover:text-gray-900 cursor-pointer"
               >
                 View Store
               </button>
               <button
                 onClick={handleLogout}
-                className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition"
+                className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition cursor-pointer font-semibold"
               >
                 Logout
               </button>
@@ -109,7 +109,7 @@ const handleAddNew = () => {
           </h2>
           <button
             onClick={handleAddNew}
-            className="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700 transition font-semibold flex items-center"
+            className="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700 transition font-semibold flex items-center cursor-pointer"
           >
             <svg
               className="w-5 h-5 mr-2"
@@ -224,7 +224,7 @@ const handleAddNew = () => {
                           {/* Edit Button */}
                           <button
                             onClick={() => handleEdit(product)}
-                            className="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition text-sm"
+                            className="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition text-sm cursor-pointer"
                           >
                             Edit
                           </button>
@@ -232,7 +232,7 @@ const handleAddNew = () => {
                           {/* Delete Button */}
                           <button
                             onClick={() => handleDelete(product.id, product.title)}
-                            className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition text-sm"
+                            className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition text-sm cursor-pointer"
                           >
                             Delete
                           </button>

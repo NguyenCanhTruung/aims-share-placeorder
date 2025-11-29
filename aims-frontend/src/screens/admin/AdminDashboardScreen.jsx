@@ -10,6 +10,7 @@ function AdminDashboardScreen() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
   // Redirect if not admin
   useEffect(() => {
@@ -72,6 +73,44 @@ const handleAddNew = () => {
     return price.toLocaleString('vi-VN') + ' ₫';
   };
 
+  // Handle sort
+  const handleSort = (key) => {
+    let direction = 'asc';
+    if (sortConfig.key === key && sortConfig.direction === 'asc') {
+      direction = 'desc';
+    }
+    
+    const sorted = [...products].sort((a, b) => {
+      let valueA = a[key];
+      let valueB = b[key];
+
+      // Handle string comparisons
+      if (typeof valueA === 'string') {
+        valueA = valueA.toLowerCase();
+        valueB = valueB.toLowerCase();
+        return direction === 'asc' ? valueA.localeCompare(valueB) : valueB.localeCompare(valueA);
+      }
+
+      // Handle numeric comparisons
+      if (direction === 'asc') {
+        return valueA > valueB ? 1 : valueA < valueB ? -1 : 0;
+      } else {
+        return valueA < valueB ? 1 : valueA > valueB ? -1 : 0;
+      }
+    });
+
+    setProducts(sorted);
+    setSortConfig({ key, direction });
+  };
+
+  // Get sort indicator
+  const getSortIndicator = (columnKey) => {
+    if (sortConfig.key !== columnKey) {
+      return ' ↕';
+    }
+    return sortConfig.direction === 'asc' ? ' ↑' : ' ↓';
+  };
+
   return (
     <div className="min-h-screen bg-gray-100">
       {/* Header */}
@@ -80,20 +119,20 @@ const handleAddNew = () => {
           <div className="flex justify-between items-center">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
-              <p className="text-sm text-gray-600">Welcome, {user?.username}</p>
+              <p className="text-sm text-gray-600">Chào mừng, {user?.username}</p>
             </div>
             <div className="flex items-center space-x-4">
               <button
                 onClick={() => navigate('/')}
                 className="text-gray-600 hover:text-gray-900 cursor-pointer"
               >
-                View Store
+                Trở lại trang chủ
               </button>
               <button
                 onClick={handleLogout}
                 className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition cursor-pointer font-semibold"
               >
-                Logout
+                Đăng xuất
               </button>
             </div>
           </div>
@@ -105,7 +144,7 @@ const handleAddNew = () => {
         {/* Action Bar */}
         <div className="mb-6 flex justify-between items-center">
           <h2 className="text-xl font-semibold text-gray-900">
-            Product Management
+            Quản lý sản phẩm
           </h2>
           <button
             onClick={handleAddNew}
@@ -124,7 +163,7 @@ const handleAddNew = () => {
                 d="M12 4v16m8-8H4"
               />
             </svg>
-            Add New Product
+            Thêm sản phẩm mới
           </button>
         </div>
 
@@ -149,26 +188,41 @@ const handleAddNew = () => {
               <table className="w-full">
                 <thead className="bg-gray-50 border-b">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      ID
+                    <th 
+                      onClick={() => handleSort('id')}
+                      className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100 transition"
+                    >
+                      ID{getSortIndicator('id')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Image
+                      Ảnh
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Title
+                    <th 
+                      onClick={() => handleSort('title')}
+                      className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100 transition"
+                    >
+                      Tiêu đề{getSortIndicator('title')}
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Category
+                    <th 
+                      onClick={() => handleSort('category')}
+                      className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100 transition"
+                    >
+                      Thể loại{getSortIndicator('category')}
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Price
+                    <th 
+                      onClick={() => handleSort('price')}
+                      className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100 transition"
+                    >
+                      Giá{getSortIndicator('price')}
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Stock
+                    <th 
+                      onClick={() => handleSort('quantity')}
+                      className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100 transition"
+                    >
+                      Trong kho{getSortIndicator('quantity')}
                     </th>
                     <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Actions
+                      Hành động
                     </th>
                   </tr>
                 </thead>

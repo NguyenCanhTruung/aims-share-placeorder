@@ -80,9 +80,9 @@ Nếu PostgreSQL của bạn dùng username/password khác với mặc định, 
 #### 2.2. Cấu hình Database
 Mở file `src/main/resources/application.properties` và kiểm tra cấu hình:
 
-spring.datasource.url=jdbc:postgresql://localhost:5432/aims_db
-spring.datasource.username=postgres
-spring.datasource.password=your_password_here
+spring.datasource.url=jdbc:postgresql://localhost:5432/**aims_db**
+spring.datasource.username=**postgres**
+spring.datasource.password=**your_password_here**
 
 Hibernate Configuration
 spring.jpa.hibernate.ddl-auto=update

@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * BUSINESS LOGIC LAYER - Order Service
@@ -44,6 +45,28 @@ public class OrderService {
      * - Create order
      * - Update inventory
      */
+    @Transactional
+    public Order markOrderAsPaid(Long orderId) {
+        // Find order by ID
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new IllegalArgumentException("Order not found with ID: " + orderId));
+        
+        // Update status to PAID
+        order.setStatus("PAID");
+        
+        // Save and return
+        return orderRepository.save(order);
+    }
+
+    /**
+     * Get order by ID
+     * @param orderId Order ID
+     * @return Order if found
+     */
+    public Optional<Order> getOrderById(Long orderId) {
+        return orderRepository.findById(orderId);
+    }
+    
     @Transactional
     public Order placeOrder(PlaceOrderRequest request) {
         log.info("Processing order for customer: {}", request.getDeliveryInfo().getName());

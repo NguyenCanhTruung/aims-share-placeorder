@@ -36,33 +36,34 @@ export const CartProvider = ({ children }) => {
   }, [cartItems]);
 
   // Add item to cart
-  const addToCart = (product) => {
-    setCartItems((prevItems) => {
-      // Check if item already exists in cart
-      const existingItemIndex = prevItems.findIndex(
-        (item) => item.mediaId === product.id
-      );
+  const addToCart = (product, quantityToAdd = 1) => {
+  setCartItems(prevItems => {
+    const existingItem = prevItems.find(item => item.mediaId === product.id);
 
-      if (existingItemIndex > -1) {
-        // Item exists - increase quantity
-        const updatedItems = [...prevItems];
-        updatedItems[existingItemIndex].quantity += 1;
-        return updatedItems;
-      } else {
-        // Item doesn't exist - add new item
-        const newItem = {
+    if (existingItem) {
+      // ✅ Add only the specified quantity (default 1)
+      return prevItems.map(item =>
+        item.mediaId === product.id
+          ? { ...item, quantity: item.quantity + quantityToAdd }
+          : item
+      );
+    } else {
+      // ✅ New item with specified quantity
+      return [
+        ...prevItems,
+        {
           mediaId: product.id,
           title: product.title,
-          category: product.category,
           price: product.price,
-          quantity: 1,
-          weight: product.weight || 0,
-          imageUrl: product.imageUrl
-        };
-        return [...prevItems, newItem];
-      }
-    });
-  };
+          imageUrl: product.imageUrl,
+          category: product.category,
+          quantity: quantityToAdd
+        }
+      ];
+    }
+  });
+};
+
 
   // Remove item from cart
   const removeFromCart = (mediaId) => {

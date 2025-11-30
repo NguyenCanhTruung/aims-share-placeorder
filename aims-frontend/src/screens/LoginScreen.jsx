@@ -28,7 +28,7 @@ function LoginScreen() {
     setError('');
 
     if (!formData.username || !formData.password) {
-      setError('Please enter both username and password');
+      setError('Vui lòng điền đầy đủ thông tin đăng nhập');
       return;
     }
 
@@ -71,7 +71,7 @@ function LoginScreen() {
                 />
               </svg>
             </div>
-            <h2 className="text-2xl font-bold text-gray-900">Sign In</h2>
+            <h2 className="text-2xl font-bold text-gray-900">Đăng nhập</h2>
             <p className="text-gray-600 mt-2">AIMS Management System</p>
           </div>
 
@@ -87,7 +87,7 @@ function LoginScreen() {
             {/* Username */}
             <div>
               <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-1">
-                Username
+                Tên đăng nhập
               </label>
               <input
                 type="text"
@@ -104,7 +104,7 @@ function LoginScreen() {
             {/* Password */}
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-                Password
+                Mật khẩu
               </label>
               <input
                 type="password"
@@ -128,16 +128,16 @@ function LoginScreen() {
                   : 'bg-blue-600 hover:bg-blue-700'
               }`}
             >
-              {loading ? 'Signing in...' : 'Sign In'}
+              {loading ? 'Signing in...' : 'Đăng nhập'}
             </button>
           </form>
 
           {/* Demo Credentials */}
           <div className="mt-6 p-4 bg-gray-50 rounded-md">
-            <p className="text-xs text-gray-600 font-semibold mb-2">Demo Credentials:</p>
+            <p className="text-xs text-gray-600 font-semibold mb-2">Demo:</p>
             <div className="text-xs text-gray-500 space-y-1">
-              <p>👨‍💼 Admin: <span className="font-mono">admin / 123</span></p>
-              <p>👤 Customer: <span className="font-mono">user / 123</span></p>
+              <p>Admin: <span className="font-mono">admin / 123</span></p>
+              <p>Customer: <span className="font-mono">user / 123</span></p>
             </div>
           </div>
 
@@ -147,7 +147,7 @@ function LoginScreen() {
               onClick={() => navigate('/')}
               className="text-sm text-blue-600 hover:text-blue-800"
             >
-              ← Back to Home
+              ← Về trang chủ
             </button>
           </div>
         </div>

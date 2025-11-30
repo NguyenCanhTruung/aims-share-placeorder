@@ -6,6 +6,7 @@ import CartScreen from './screens/CartScreen';
 import PlaceOrderScreen from './screens/PlaceOrderScreen';
 import ProductDetailScreen from './screens/ProductDetailScreen';
 import PaymentMethodScreen from './screens/PaymentMethodScreen';
+import OrderSuccessScreen from './screens/OrderSuccessScreen'; // NEW
 import LoginScreen from './screens/LoginScreen';
 import AdminDashboardScreen from './screens/admin/AdminDashboardScreen';
 import ProductFormScreen from './screens/admin/ProductFormScreen';
@@ -25,6 +26,7 @@ function App() {
                 <Route path="/cart" element={<CartScreen />} />
                 <Route path="/checkout" element={<PlaceOrderScreen />} />
                 <Route path="/payment" element={<PaymentMethodScreen />} />
+                <Route path="/order-success" element={<OrderSuccessScreen />} /> {/* NEW */}
                 
                 {/* Auth Routes */}
                 <Route path="/login" element={<LoginScreen />} />
@@ -49,7 +51,13 @@ function NavBar() {
   
   const totalItems = getTotalQuantity();
 
-  if (location.pathname === '/login' || location.pathname.startsWith('/admin')) {
+  // Hide navbar on certain pages
+  if (
+    location.pathname === '/login' || 
+    location.pathname.startsWith('/admin') ||
+    location.pathname === '/payment' ||
+    location.pathname === '/order-success'
+  ) {
     return null;
   }
 
@@ -59,7 +67,7 @@ function NavBar() {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link to="/" className="text-xl font-bold text-blue-600">
-              AIMS
+              AIMS System
             </Link>
           </div>
           <div className="flex space-x-8">
@@ -71,7 +79,7 @@ function NavBar() {
                   : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
               }`}
             >
-              Trang chủ
+              Home
             </Link>
             <Link
               to="/cart"
@@ -94,7 +102,7 @@ function NavBar() {
                   d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
                 />
               </svg>
-              Giỏ hàng
+              Cart
               {totalItems > 0 && (
                 <span className="ml-1 bg-blue-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
                   {totalItems}
@@ -118,7 +126,7 @@ function NavBar() {
                   d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
                 />
               </svg>
-              Đăng nhập
+              Login
             </Link>
           </div>
         </div>

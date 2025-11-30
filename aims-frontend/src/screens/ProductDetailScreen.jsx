@@ -55,9 +55,6 @@ function ProductDetailScreen() {
 
     // Show success message
     alert(`✅ Đã thêm ${quantity} × "${product.title}" vào giỏ hàng!`);
-
-    // Navigate to checkout
-    navigate('/checkout');
   };
 
   // Format price
